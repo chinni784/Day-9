@@ -1,0 +1,194 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    /* Reset default margin and padding */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Basic styling for body */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+/* Header style */
+header {
+    background-color: #333;
+    color: white;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header .logo {
+    font-size: 24px;
+}
+
+header .cart {
+    font-size: 18px;
+}
+
+/* Main content */
+main {
+    padding: 20px;
+}
+
+.product-list {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.product {
+    background-color: white;
+    border: 1px solid #ddd;
+    padding: 15px;
+    width: 200px;
+    text-align: center;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.product img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.product h3 {
+    margin: 10px 0;
+}
+
+.product .price {
+    font-size: 18px;
+    color: #e74c3c;
+}
+
+.product button {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.product button:hover {
+    background-color: #2980b9;
+}
+
+/* Footer style */
+footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    position: fixed;
+    width: 100%;
+    bottom: 0;
+}
+    </style>
+</head>
+<body>
+    <h1>E Commers</h1>
+    <script>
+    // JavaScript for managing cart items
+    let cart = [];
+    const cartCount = document.getElementById('cart-count');
+    const cartTotal = document.getElementById('cart-total');
+    const addToCartButtons = document.querySelectorAll('.add-to-cart');
+
+// Function to update cart count and total price
+function updateCart() {
+    const totalItems = cart.length;
+    let totalPrice = 0;
+    cart.forEach(item => {
+        totalPrice += item.price;
+    });
+
+    cartCount.textContent = totalItems;
+    cartTotal.textContent = totalPrice.toFixed(2);
+}
+
+// Event listener for adding items to the cart
+addToCartButtons.forEach(button => {
+    button.addEventListener('click', (e) => {
+        const productElement = e.target.closest('.product');
+        const productId = productElement.getAttribute('data-id');
+        const productName = productElement.querySelector('h3').textContent;
+        const productPrice = parseFloat(productElement.querySelector('.price').textContent.replace('$', ''));
+
+        // Add product to the cart
+        cart.push({ id: productId, name: productName, price: productPrice });
+
+        // Update the cart count and total price
+        updateCart();
+    });
+});
+    </script>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple E-commerce</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">MyShop</div>
+        <div class="cart">
+            Cart: <span id="cart-count">0</span> items | Total: $<span id="cart-total">0.00</span>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <h1>Products</h1>
+        <div class="product-list">
+            <!-- Product 1 -->
+            <div class="product" data-id="1">
+                <img src="img1.png" alt="Sare">
+                <h3>Product 1</h3>
+                <div class="price">$10.00</div>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+            <!-- Product 2 -->
+            <div class="product" data-id="2">
+                <img src="img2.png" alt="Formal Shirt">
+                <h3>Product 2</h3>
+                <div class="price">$20.00</div>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+            <!-- Product 3 -->
+            <div class="product" data-id="3">
+                <img src="img3.png" alt="Kurtha">
+                <h3>Product 3</h3>
+                <div class="price">$15.00</div>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        &copy; 2025 MyShop, All Rights Reserved.
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
